@@ -17,13 +17,8 @@ Design and implement an end-to-end, event-driven weather intelligence pipeline i
 ### 1. Data Engineering & Transformation (Lakehouse & PySpark)
 * **Bronze Layer:** Ingests raw hourly forecast JSON payloads from external Weather APIs directly into Lakehouse Delta tables.
 * **Silver Layer:** Flattens nested response arrays, enforces schemas, and standardizes hourly metrics (`precip_probability`, `precip_mm`).
-* **Gold Layer:** Implements business logic to identify the earliest rain threshold (`first_rain_hour`) and executes interval math against `dim_locations` metadata to generate exact trigger timestamps:
+* **Gold Layer:** Implements business logic to identify the earliest rain threshold (`first_rain_hour`) and executes interval math against `dim_locations` metadata to generate exact trigger timestamps
 
 ### 2. Semantic Modeling & Business Logic (Direct Lake & DAX)
 * Established relationships between hourly detail tables and aggregated daily alert entities in a Direct Lake semantic model.
-* Authored real-time DAX evaluation measures (e.g., `ReminderDue`) comparing live timestamps against computed trigger thresholds:
-  ```dax
-  ReminderDue = 
-  VAR TriggerTime = SELECTEDVALUE(gold_daily_rain_alert[alert_trigger_time])
-  RETURN
-      IF(NOW() >= TriggerTime, 1, 0)
+* Authored real-time DAX evaluation measures (e.g., `ReminderDue`) comparing live timestamps against computed trigger thresholds
